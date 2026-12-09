@@ -56,11 +56,12 @@ nmap <leader>cM <Plug>(review-marks-list)
 Moving between marks doesn't wrap around the end of the buffer: past the last
 mark the cursor stays, and it says so.
 
-## Committing marks
+## Pushing marks
 
-Marks are meant to be done and deleted, not committed. The
-[dotfiles](https://github.com/roumail/dotfiles) refuse them with a git hook;
-in this repository, whose README and specs are about marks, it's off:
+Marks are meant to be done and deleted before the code leaves your machine.
+The [dotfiles](https://github.com/roumail/dotfiles) refuse a push whose code
+has marks with a git hook (committing them is fine); in this repository,
+whose README and code name the marker, it's off:
 `git config hook.review-marks.enabled false`.
 
 ## Tests
