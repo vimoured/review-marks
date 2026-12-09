@@ -26,7 +26,7 @@ function! review_marks#jump(flags, count) abort
   call setpos('.', l:there)
 endfunction
 
-function! review_marks#add() abort
+function! review_marks#add(lnum) abort
   let l:text = input('Review mark: ', s:typed)
   if empty(l:text)
     return
@@ -37,8 +37,8 @@ function! review_marks#add() abort
     let l:text = l:marker . ': ' . l:text
   endif
   let s:typed = l:marker . ': '
-  call append(line('.') - 1, matchstr(getline('.'), '^\s*') . printf(&commentstring, l:text))
-  normal! k
+  call append(a:lnum - 1, matchstr(getline(a:lnum), '^\s*') . printf(&commentstring, l:text))
+  call cursor(a:lnum, 1)
 endfunction
 
 " Every mark as [file, line, column, text], file relative to dir; git grep
