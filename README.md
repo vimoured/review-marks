@@ -43,7 +43,7 @@ It maps no keys. Map these:
 | --- | --- |
 | `<Plug>(review-marks-next)` | The next mark in the buffer; with a count, that many on. |
 | `<Plug>(review-marks-prev)` | The previous mark in the buffer. |
-| `<Plug>(review-marks-add)` | Asks for a mark and puts it above the cursor's line (in visual mode, the selection's first line), as a comment (`'commentstring'`), indented like that line. The prompt starts with the marker you last typed there, so a topic carries on. Text without a marker gets `TODO(review)`. |
+| `<Plug>(review-marks-add)` | Asks for a mark and puts it above the cursor's line (in visual mode, the selection's first line), as a comment (`'commentstring'`), indented like that line. The prompt starts with the marker you last typed there, so a topic carries on. `<Tab>` completes the marker of a topic in the repository. Text without a marker gets `TODO(review)`. |
 | `<Plug>(review-marks-list)` | `:ReviewMarks`. |
 
 ```vim
