@@ -27,7 +27,7 @@ function! review_marks#jump(flags, count) abort
 endfunction
 
 function! review_marks#add(lnum) abort
-  let l:text = input('Review mark: ', s:typed)
+  let l:text = input('Review mark: ', s:typed, 'custom,review_marks#complete_marker')
   if empty(l:text)
     return
   endif
@@ -70,4 +70,8 @@ endfunction
 
 function! review_marks#complete(...) abort
   return join(uniq(sort(filter(map(s:marks(), 'v:val.topic'), '!empty(v:val)'))), "\n")
+endfunction
+
+function! review_marks#complete_marker(...) abort
+  return join(map(split(review_marks#complete(), "\n"), '"TODO(review:" . v:val . "): "'), "\n")
 endfunction
